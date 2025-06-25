@@ -2,79 +2,92 @@
 
 ## Overview
 
-This project is a simple WhatsApp automation script using Puppeteer. It leverages Puppeteer's capabilities to send messages on WhatsApp programmatically.
+This project is a simple WhatsApp automation script using Puppeteer. It leverages Puppeteer's capabilities to send messages on WhatsApp.
 
 ## Features
 
-- Launches a headless browser with Puppeteer.
-- Navigates to WhatsApp Web (http://web.whatsapp.com).
-- Waits for the user to log in by adding a delay.
-- Sends a series of messages to a specified chat, demonstrating message automation.
-- Includes a final message to let the recipient know it's a fun project.
+* Launches a headless browser with Puppeteer.
+* Navigates to WhatsApp Web ([https://web.whatsapp.com](https://web.whatsapp.com)).
+* Waits for the user to scan the QR code and log in.
+* Sends a series of messages to a specified chat, demonstrating message automation.
+* Ends with a fun message to inform the recipient that it's just a demo project (Optional).
 
 ## How to Use
 
-1. Clone the repository and Install dependencies:
+1. Clone the repository and install dependencies:
+
    ```bash
    git clone https://github.com/sunjay-dev/whatsapp-bot-with-puppeteer.git
    cd whatsapp-bot-with-puppeteer
    npm install
-   
    ```
+
 2. Run the script:
+
    ```bash
    node script.js
    ```
 
-### Note on Node Modules
+3. When WhatsApp Web opens:
 
-This project includes `package.json`, `package-lock.json`, and `node_modules` in version control. While this practice is not typical due to the potential size of the `node_modules` directory, it has been included to simplify setup for users.
+   * Scan the QR code using your phone.
+   * Press Enter on terminal.
+   * Let the script automatically send messages after login.
 
-It's recommended to use `npm install` to fetch the dependencies locally and ensure compatibility. If needed, you can choose to exclude `node_modules` from version control by modifying the `.gitignore` file.
+---
 
-### How to find the `executablePath` for Google Chrome, you can follow these steps:
+### If Not Using Windows, Do This Instead
 
-1. **Windows:**
-   - Right-click on the Google Chrome shortcut on your desktop or in the Start menu.
-   - Select "Properties" from the context menu.
-   - In the "Shortcut" tab, you will see a field labeled "Target."
-   - Copy the text in the "Target" field. It should look something like this:
+This script uses the Windows Chrome path by default:
 
-     ```
-     "C:\Program Files\Google\Chrome\Application\chrome.exe"
-     ```
+```js
+const options = {
+    headless: false, // Set to true to run in the background
+    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', // Replace with path to your Chrome
+};
+```
 
-   - Use this path as the `executablePath` in your Puppeteer configuration.
+### 🛠️ How to Find the Path to Chrome
 
-2. **macOS:**
-   - Open a terminal.
-   - Run the following command:
+Depending on your operating system, the Chrome path will be different:
 
-     ```bash
-     /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome
-     ```
+* **On Windows:**
 
-   - Copy the path returned by this command and use it as the `executablePath` in your Puppeteer configuration.
+  ```
+  C:\Program Files\Google\Chrome\Application\chrome.exe
+  ```
 
-3. **Linux:**
-   - Open a terminal.
-   - Run the following command:
+  > Right-click the Chrome shortcut → **Properties** → copy the path from the **Target** field.
 
-     ```bash
-     which google-chrome
-     ```
+* **On macOS:**
 
-   - Copy the path returned by this command and use it as the `executablePath` in your Puppeteer configuration.
+  ```bash
+  /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome
+  ```
 
+* **On Linux:**
+  Run this command in the terminal:
+
+  ```bash
+  which google-chrome
+  ```
+
+Once you find the correct path, update the `executablePath` value in your script accordingly.
+
+---
 
 ## Important Note
 
-This script is for educational and demonstrative purposes only. It's crucial to use automation scripts responsibly and within the terms of service of the platforms you interact with.
+This script is for **educational and demonstrative purposes only**. Use automation responsibly and always respect the terms of service of any platform you interact with.
+
+---
 
 ## Contributing
 
-Feel free to contribute to the project by opening issues or submitting pull requests.
+Feel free to contribute by opening issues or submitting pull requests.
+
+---
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
