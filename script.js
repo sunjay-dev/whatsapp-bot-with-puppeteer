@@ -1,5 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const readline = require('readline');
+const os = require('os');
+const fs = require('fs');
+const path = require('path');
 const inputFieldPath = "[aria-label='Type a message']"; 
 
 const rl = readline.createInterface({
@@ -9,6 +12,40 @@ const rl = readline.createInterface({
 
 function askQuestion(query) {
     return new Promise((resolve) => rl.question(query, resolve));
+}
+
+function getChromePath() {
+    const platform = os.platform();
+    const candidates = {
+        win32: [
+            'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+            'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+            path.join(os.homedir(), 'AppData', 'Local', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        ],
+        darwin: [
+            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            path.join(os.homedir(), 'Applications', 'Google Chrome.app', 'Contents', 'MacOS', 'Google Chrome'),
+        ],
+        linux: [
+            '/usr/bin/google-chrome',
+            '/usr/bin/google-chrome-stable',
+            '/usr/bin/chromium',
+            '/usr/bin/chromium-browser',
+            '/snap/bin/chromium',
+        ],
+    };
+
+    const paths = candidates[platform];
+    if (!paths) {
+        throw new Error(`Unsupported operating system: ${platform}`);
+    }
+
+    const executablePath = paths.find((p) => fs.existsSync(p));
+    if (!executablePath) {
+        throw new Error(`Could not find Chrome executable for platform: ${platform}`);
+    }
+
+    return executablePath;
 }
 
 async function start() {
@@ -22,12 +59,11 @@ async function start() {
 
 async function main(message, times, gap, notify) {
 
-    const options = {
-        headless: false,
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    };
-
     try {
+        const options = {
+            headless: false,
+            executablePath: getChromePath(),
+        };
         const browser = await puppeteer.launch(options);
         const page = await browser.newPage();
         await page.setViewport({ width: 1280, height: 800 });
